@@ -186,8 +186,9 @@ def get_accelerated_loaders(args: Any) -> Tuple[List[Any], List[Any], List[Any],
         return LabelledTensorDataset(torch.cat(all_imgs), torch.cat(all_lbls))
 
     bs = getattr(args, "local_batch_size", 64)
-    wrap = lambda raw: [
-        DataLoader(to_labelled(ld), batch_size=bs, shuffle=False, num_workers=0)
-        for ld in raw
-    ]
+    def wrap(raw: Any) -> Any:
+        return [
+            DataLoader(to_labelled(ld), batch_size=bs, shuffle=False, num_workers=0)
+            for ld in raw
+        ]
     return wrap(client_raw), test_loaders, wrap(proxy_client_raw), proxy_test
