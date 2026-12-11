@@ -45,7 +45,6 @@ def _extract_tensors(loader: Any) -> Tuple[Any, Any]:
 
 def clone_loader(loader: Any, batch_size: int) -> Any:
     """Materialize a standalone DataLoader safe for repeated training & BatchNorm."""
-    import torch
     from torch.utils.data import DataLoader, TensorDataset
 
     imgs, lbls = _extract_tensors(loader)

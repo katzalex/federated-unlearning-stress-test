@@ -13,7 +13,6 @@ in-memory runtime guards required for realistic non-IID stress testing:
 
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 from typing import Any, List, Optional
