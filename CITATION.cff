@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Stress-Testing FUSED under Realistic Federated Settings"
+message: "If you use this software or empirical matrix, please cite it as below."
+type: software
+authors:
+  - family-names: Katzorke
+    given-names: Alexander
+repository-code: "https://github.com/katzalex/federated-unlearning-stress-test"
+license: MIT
+keywords:
+  - federated-unlearning
+  - federated-learning
+  - membership-inference
+  - parameter-efficient-fine-tuning
+  - privacy-preserving-ml

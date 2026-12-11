@@ -7,13 +7,14 @@ FashionMNIST before launching full CIFAR-10 suites.
 
 from __future__ import annotations
 
+import argparse
 import copy
 import glob
 import multiprocessing
 import time
 import traceback
 from pathlib import Path
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 from fused_stress.baseline_bridge import (
     ensure_baseline_on_path,
@@ -165,6 +166,30 @@ def run_smoke_suite() -> int:
     return 0 if failed == 0 else 1
 
 
-if __name__ == "__main__":
+def cli_main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="FashionMNIST hardware smoke suite verifying FUSED training, unlearning, and MIA scoring."
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the 4 FashionMNIST smoke nodes and exit without launching PyTorch.",
+    )
+    args = parser.parse_args(argv)
+    if args.dry_run:
+        nodes = [
+            ("A_cls_a10", "class", 1.0, 10),
+            ("B_cls_a05", "class", 0.5, 10),
+            ("C_cli_a10", "client", 1.0, 10),
+            ("D_cls_a01", "class", 0.1, 10),
+        ]
+        print("[DRY-RUN] FashionMNIST smoke suite nodes:")
+        for tag, mode, alpha, num_clients in nodes:
+            print(f"  - {tag}: mode={mode}, alpha={alpha}, num_clients={num_clients}")
+        return 0
     multiprocessing.set_start_method("fork", force=True)
-    raise SystemExit(run_smoke_suite())
+    return run_smoke_suite()
+
+
+if __name__ == "__main__":
+    raise SystemExit(cli_main())

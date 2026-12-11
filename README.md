@@ -2,6 +2,7 @@
 
 **Mapping the Operating Boundary of Adapter-Based Federated Unlearning (CVPR 2025)**
 
+[![CI](https://github.com/katzalex/federated-unlearning-stress-test/actions/workflows/ci.yml/badge.svg)](https://github.com/katzalex/federated-unlearning-stress-test/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)

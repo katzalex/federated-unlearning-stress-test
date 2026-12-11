@@ -20,12 +20,12 @@ from typing import Any, List, Optional
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.ticker as ticker
-import pandas as pd
-import seaborn as sns
+import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker as ticker  # noqa: E402
+import pandas as pd  # noqa: E402
+import seaborn as sns  # noqa: E402
 
-from .baseline_bridge import get_project_root
+from .baseline_bridge import get_project_root  # noqa: E402
 
 STRESS_ORDER_LINE = [
     "α=1.0\nP=1.0",

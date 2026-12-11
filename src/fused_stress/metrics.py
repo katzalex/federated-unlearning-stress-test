@@ -6,7 +6,7 @@ and wall-clock efficiency tracking for federated unlearning experiments.
 from __future__ import annotations
 
 import time
-from typing import Any, Iterable, Sequence, Tuple
+from typing import Any, Sequence, Tuple
 
 # ResNet18 / CNNCifar10 float32 parameter footprint (bytes per float = 4)
 FULL_MODEL_PARAMS = 11_435_754
