@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Runtime experiment artifacts & downloadable datasets
+/outputs/
+/data/
+/dataset/
+baseline/data/
+baseline/dataset/cifar-10-batches-py/
+baseline/dataset/FashionMNIST/
+baseline/save_model/
+baseline/results/
+baseline/logs/
+*.pth
+*.pt
+*.npz
+*.tar.gz
+
+# Slide decks / scratch
+docs/*.pptx
+*.pptx

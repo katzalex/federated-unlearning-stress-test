@@ -1,0 +1,60 @@
+# Declarative experiment matrix for Stress-Testing FUSED (CVPR 2025)
+# Hardware profile: CIFAR-10 | ResNet18 (CNNCifar10) | 50 clients
+#   - Base FL optimization: 25 global rounds (2 local epochs, batch size 128, lr 0.005)
+#   - FUSED sparse adapter unlearning: 10 global rounds
+
+defaults:
+  dataset: cifar10
+  model: CNNCifar10
+  num_classes: 10
+  num_users: 50
+  base_rounds: 25
+  unlearn_rounds: 10
+  local_epochs: 2
+  batch_size: 128
+  lr: 0.005
+  seed: 50
+  n_shadow: 5
+  forget_client_idx: [0]
+  forget_class_idx: [0]
+
+suites:
+  101:
+    name: baseline_anchor
+    description: "RQ0 — Idealized baseline replication anchors (alpha=1.0, P=1.0), paired FUSED vs. exact retraining."
+    nodes:
+      - {node_id: 1, forget_mode: class,  if_retrain: false, alpha: 1.0, participation: 1.0, sparsity: 0.10}
+      - {node_id: 2, forget_mode: class,  if_retrain: true,  alpha: 1.0, participation: 1.0, sparsity: 0.10}
+      - {node_id: 3, forget_mode: client, if_retrain: false, alpha: 1.0, participation: 1.0, sparsity: 0.10}
+      - {node_id: 4, forget_mode: client, if_retrain: true,  alpha: 1.0, participation: 1.0, sparsity: 0.10}
+
+  102:
+    name: heterogeneity_and_dropout
+    description: "RQ1 & RQ3 — Non-IID Dirichlet heterogeneity (alpha in {0.5, 0.1}) and partial client participation (P in {1.0, 0.5})."
+    nodes:
+      - {node_id: 1,  forget_mode: class,  if_retrain: false, alpha: 0.5, participation: 1.0, sparsity: 0.10}
+      - {node_id: 2,  forget_mode: class,  if_retrain: true,  alpha: 0.5, participation: 1.0, sparsity: 0.10}
+      - {node_id: 3,  forget_mode: client, if_retrain: false, alpha: 0.5, participation: 1.0, sparsity: 0.10}
+      - {node_id: 4,  forget_mode: client, if_retrain: true,  alpha: 0.5, participation: 1.0, sparsity: 0.10}
+      - {node_id: 5,  forget_mode: class,  if_retrain: false, alpha: 0.5, participation: 0.5, sparsity: 0.10}
+      - {node_id: 6,  forget_mode: class,  if_retrain: true,  alpha: 0.5, participation: 0.5, sparsity: 0.10}
+      - {node_id: 7,  forget_mode: client, if_retrain: false, alpha: 0.5, participation: 0.5, sparsity: 0.10}
+      - {node_id: 8,  forget_mode: client, if_retrain: true,  alpha: 0.5, participation: 0.5, sparsity: 0.10}
+      - {node_id: 9,  forget_mode: class,  if_retrain: false, alpha: 0.1, participation: 1.0, sparsity: 0.10}
+      - {node_id: 10, forget_mode: class,  if_retrain: true,  alpha: 0.1, participation: 1.0, sparsity: 0.10}
+      - {node_id: 11, forget_mode: client, if_retrain: false, alpha: 0.1, participation: 1.0, sparsity: 0.10}
+      - {node_id: 12, forget_mode: client, if_retrain: true,  alpha: 0.1, participation: 1.0, sparsity: 0.10}
+      - {node_id: 13, forget_mode: class,  if_retrain: false, alpha: 0.1, participation: 0.5, sparsity: 0.10}
+      - {node_id: 14, forget_mode: class,  if_retrain: true,  alpha: 0.1, participation: 0.5, sparsity: 0.10}
+      - {node_id: 15, forget_mode: client, if_retrain: false, alpha: 0.1, participation: 0.5, sparsity: 0.10}
+      - {node_id: 16, forget_mode: client, if_retrain: true,  alpha: 0.1, participation: 0.5, sparsity: 0.10}
+
+  103:
+    name: capacity_and_sequential
+    description: "RQ2 & RQ4 — Adapter sparsity frontier (5%–20%) and 3-step sequential class deletion chain."
+    nodes:
+      - {node_id: 1, forget_mode: class, if_retrain: false, alpha: 1.0, participation: 1.0, sparsity: 0.05}
+      - {node_id: 2, forget_mode: class, if_retrain: false, alpha: 1.0, participation: 1.0, sparsity: 0.075}
+      - {node_id: 3, forget_mode: class, if_retrain: false, alpha: 1.0, participation: 1.0, sparsity: 0.125}
+      - {node_id: 4, forget_mode: class, if_retrain: false, alpha: 1.0, participation: 1.0, sparsity: 0.20}
+      - {node_id: 5, forget_mode: class, if_retrain: false, alpha: 1.0, participation: 1.0, sparsity: 0.10, sequential_targets: [[0], [1], [2]]}
